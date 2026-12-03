@@ -18,7 +18,7 @@ concurrency:
 env:
   TERRAFORM_VERSION: "1.9.8"
   TFLINT_VERSION: "v0.54.0"
-  TERRAFORM_DOCS_VERSION: "v0.20.0"
+  TERRAFORM_DOCS_VERSION: "v0.25.1"
   TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform.d/plugin-cache
   TF_IN_AUTOMATION: "true"
 
