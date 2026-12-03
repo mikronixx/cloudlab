@@ -1,3 +1,4 @@
 checkov==3.4.14
 pre-commit==4.7.0
 pip-tools==7.7.0
+zizmor==1.33.1

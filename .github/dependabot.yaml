@@ -1,0 +1,58 @@
+version: 2
+
+updates:
+  # Workflow actions (checkout, setup-terraform, setup-trivy, ...)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    cooldown:
+      default-days: 7
+
+  # Hooks in .pre-commit-config.yaml (keeps your frozen SHAs)
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      pre-commit-hooks:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(pre-commit)"
+    cooldown:
+      default-days: 7
+
+  # requirements.txt (checkov, pre-commit, pip-tools)
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(deps)"
+    cooldown:
+      default-days: 7
+
+  # Terraform providers / registry modules
+  - package-ecosystem: terraform
+    directories:
+      - /aws/aws-api-testlab
+      - /aws/aws-api-testlab/modules/ec2
+      - /aws/aws-api-testlab/modules/vpc
+      - /aws/vpc
+    schedule:
+      interval: weekly
+    groups:
+      terraform:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore(tf)"
+    cooldown:
+      default-days: 7
