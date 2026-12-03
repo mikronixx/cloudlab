@@ -27,5 +27,9 @@ variable "key_name" {
 variable "ssh_cidr" {
   description = "CIDR block allowed to SSH"
   type        = string
-  default     = "0.0.0.0/0"
+
+  validation {
+    condition     = can(cidrhost(var.ssh_cidr, 0)) && var.ssh_cidr != "0.0.0.0/0"
+    error_message = "ssh_cidr must be a valid CIDR and not 0.0.0.0/0 (use your IP, e.g. 203.0.113.10/32)."
+  }
 }

@@ -3,5 +3,5 @@ name           = "test-platform"
 region         = "us-west-2"
 # profile      = "your-aws-profile"
 key_name       = "your-key-pair-name"
-ssh_cidr       = "0.0.0.0/0"  # lock this down to your IP
+ssh_cidr       = "203.0.113.10/32" # your public IP: curl -s https://checkip.amazonaws.com
 instance_count = 10
