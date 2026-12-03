@@ -3,8 +3,9 @@ provider "aws" {
 }
 
 module "vpc" {
+  # checkov:skip=CKV_TF_1:Registry module pinned to exact version; hash pinning tracked as follow-up
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
+  version = "5.16.0" # exact pin, no ~>
 
   name = "cloudlab-vpc"
   cidr = "10.1.0.0/16"

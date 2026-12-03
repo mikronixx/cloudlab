@@ -43,3 +43,5 @@ coverage.xml
 dist/
 env/
 venv/
+credz.sh
+aws-creds

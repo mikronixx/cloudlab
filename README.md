@@ -11,7 +11,7 @@ aws/
   aws-api-testlab/
 ```
 
-## Why? 
+## Why?
 - Production-quality code, lab-sized scope
 - Good enough to learn from, simple enough to run on Pluralsight or KodeKloud
 - Build it, break it, understand it
